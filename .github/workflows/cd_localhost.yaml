@@ -1,0 +1,38 @@
+name: CD Localhost
+
+on:
+  workflow_run:
+    workflows: ["CI Semantic Versioning"]
+    types:
+      - completed
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy to Localhost
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: self-hosted
+    env:
+      GIT_DEFAULT_HASH: sha256
+    steps:
+      - name: Pull latest code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run database migrations
+        run: uv run python manage.py migrate --noinput
+
+      - name: Kill previously running app instance
+        run: pkill -f "manage.py runserver" || true
+
+      - name: Launch Django server in background on localhost:8000
+        run: |
+          RUNNER_TRACKING_ID="" nohup uv run python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/django_w11.log 2>&1 </dev/null &
+          sleep 2
+          curl -sf http://127.0.0.1:8000/polls/ > /dev/null
+          echo "Django server deployed and running at http://localhost:8000/polls/"
