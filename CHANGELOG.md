@@ -1,3 +1,10 @@
+# [2.1.0](https://github.com/okemal/w11-playground/compare/v2.0.0...v2.1.0) (2026-12-07)
+
+
+### Features
+
+* add CD Localhost workflow ([764c1a3](https://github.com/okemal/w11-playground/commit/764c1a3bd88a6a71b3bce00736b24c1e92baa01b789f036f5eba8d064f88aa55))
+
 # [2.0.0](https://github.com/okemal/w11-playground/compare/v1.1.0...v2.0.0) (2026-12-07)
 
 
