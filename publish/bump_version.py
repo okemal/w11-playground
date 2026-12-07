@@ -1,7 +1,7 @@
 """Update the VERSION file with the next release version."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 
 def main() -> None:
