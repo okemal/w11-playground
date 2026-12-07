@@ -1,3 +1,13 @@
+# [2.0.0](https://github.com/okemal/w11-playground/compare/v1.1.0...v2.0.0) (2026-12-07)
+
+
+* Merge pull request [#3](https://github.com/okemal/w11-playground/issues/3) from okemal/break/readme-file-changed ([9184cb5](https://github.com/okemal/w11-playground/commit/9184cb5ad3d8dd49940b5bcbd9b466b9c902022fc656bd26652937da4acbbf69))
+
+
+### BREAKING CHANGES
+
+* Readme file changed major.
+
 # [1.1.0](https://github.com/okemal/w11-playground/compare/v1.0.1...v1.1.0) (2026-12-07)
 
 
