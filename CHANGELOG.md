@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/okemal/w11-playground/compare/v1.0.1...v1.1.0) (2026-12-07)
+
+
+### Features
+
+* Readme file changed feature. ([816ffc9](https://github.com/okemal/w11-playground/commit/816ffc9edbb2eda506524b88e2e01001201d1a49299194112ed56c5432a4ee2b))
+
 ## [1.0.1](https://github.com/okemal/w11-playground/compare/v1.0.0...v1.0.1) (2026-12-07)
 
 
