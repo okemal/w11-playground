@@ -1,3 +1,15 @@
+# [2.2.0](https://github.com/okemal/w11-playground/compare/v2.1.0...v2.2.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **api:** uppercase name in hello greeting ([c5f7c7a](https://github.com/okemal/w11-playground/commit/c5f7c7a47a15a076ae068d71869b667e15b87b35758ba02bd61741307e947745))
+
+
+### Features
+
+* **api:** add GET /api/hello endpoint ([0feeede](https://github.com/okemal/w11-playground/commit/0feeede070bb684bdf5921c8f42e3b2e3e9771096a591bdea243d19b480423d8))
+
 # [2.1.0](https://github.com/okemal/w11-playground/compare/v2.0.0...v2.1.0) (2026-12-07)
 
 
