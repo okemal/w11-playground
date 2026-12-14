@@ -1,9 +1,10 @@
 from django.db.models import F
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views import generic
+from django.views.decorators.http import require_GET
 
 from .models import Choice, Question
 
@@ -59,3 +60,20 @@ def vote(request, question_id):
         # with POST data. This prevents data from being posted twice if a
         # user hits the Back button.
         return HttpResponseRedirect(reverse("polls:results", args=(question.id,)))
+
+
+@require_GET
+def hello(request):
+    """Return a greeting for the ``name`` query parameter.
+
+    ``GET /api/hello/?name=Ali`` returns ``{"message": "Hello, ALI!"}``,
+    with the name converted to uppercase. A missing or blank ``name``
+    returns a 400 error response.
+    """
+    name = (request.GET.get("name") or "").strip()
+    if not name:
+        return JsonResponse(
+            {"error": "Missing required query parameter: name"},
+            status=400,
+        )
+    return JsonResponse({"message": f"Hello, {name.upper()}!"})
