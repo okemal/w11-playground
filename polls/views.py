@@ -66,8 +66,9 @@ def vote(request, question_id):
 def hello(request):
     """Return a greeting for the ``name`` query parameter.
 
-    ``GET /api/hello/?name=Ali`` returns ``{"message": "Hello, Ali!"}``.
-    A missing or blank ``name`` returns a 400 error response.
+    ``GET /api/hello/?name=Ali`` returns ``{"message": "Hello, ALI!"}``,
+    with the name converted to uppercase. A missing or blank ``name``
+    returns a 400 error response.
     """
     name = (request.GET.get("name") or "").strip()
     if not name:
@@ -75,4 +76,4 @@ def hello(request):
             {"error": "Missing required query parameter: name"},
             status=400,
         )
-    return JsonResponse({"message": f"Hello, {name}!"})
+    return JsonResponse({"message": f"Hello, {name.upper()}!"})

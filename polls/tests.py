@@ -129,11 +129,19 @@ class QuestionDetailViewTests(TestCase):
 class HelloEndpointTests(TestCase):
     def test_hello_with_name_returns_greeting(self):
         """
-        GET /api/hello/?name=Ali returns a greeting for Ali.
+        GET /api/hello/?name=Ali returns a greeting for Ali, uppercased.
         """
         response = self.client.get(reverse("hello"), {"name": "Ali"})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": "Hello, Ali!"})
+        self.assertEqual(response.json(), {"message": "Hello, ALI!"})
+
+    def test_hello_uppercases_name(self):
+        """
+        The name in the greeting is converted to uppercase.
+        """
+        response = self.client.get(reverse("hello"), {"name": "aLi"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"message": "Hello, ALI!"})
 
     def test_hello_without_name_returns_error(self):
         """
